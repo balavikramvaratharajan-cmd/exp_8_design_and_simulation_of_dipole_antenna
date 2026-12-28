@@ -1,80 +1,3 @@
-Aishwarya1192
-exp_8_design_and_simulation_of_dipole_antenna
-Repository navigation
-Code
-Pull requests
-Actions
-Projects
-Security and quality
-Insights
-You’re making changes in a project you don’t have write access to. Submitting a change will write it to a new branch in your fork balavikramvaratharajan-cmd/exp_8_design_and_simulation_of_dipole_antenna, so you can send a pull request.
-exp_8_design_and_simulation_of_dipole_antenna
-/
-README.md
-in
-main
-
-Edit
-
-Preview
-Indent mode
-
-Spaces
-Indent size
-
-2
-Line wrap mode
-
-Soft wrap
-Editing README.md file contents
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
 # exp_8_design_and_simulation_of_dipole_antenna
 Design and Simulation of a Halfwave Dipole Antenna using using Ansys HFSS
 # Experiment 8 — Design and Simulation of a Half-Wave Dipole Antenna Using Ansys HFSS
@@ -123,6 +46,72 @@ The radius of the dipole conductor is generally chosen such that L/d (length-to-
 | Bandwidth | Narrow (few %) |
 
 The antenna is usually fed at the centre gap using a **lumped port** or a **wave port**, and its performance is evaluated using the reflection coefficient (S11), VSWR, gain, directivity and 3-D radiation pattern obtained from the simulation.
-Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
-No file chosen
-Attach files by dragging & dropping, selecting or pasting them.
+
+---
+
+## Design Specifications
+
+| Parameter | Value |
+|---|---|
+| Operating frequency (f) | ______ GHz |
+| Wavelength, λ = c/f | ______ mm |
+| Dipole length, L = λ/2 | ______ mm |
+| Arm length, L/2 | ______ mm |
+| Conductor radius | ______ mm |
+| Feed gap | ______ mm |
+| Substrate / boundary | Radiation box (λ/4 air-buffer on all sides) |
+
+---
+
+## Procedure
+
+1. **Launch Ansys HFSS** and create a new project. Insert an **HFSS Design** with solution type **Driven Modal**.
+2. **Set the model units** to mm (or the unit convenient for the design).
+3. **Draw the dipole:**
+   - Create two cylinders (or thin rectangular strips) of radius *r* and length *L/2* each, placed along the Z-axis, separated by a small feed gap at the origin.
+   - Assign the material as a **perfect conductor (PEC)** or copper.
+4. **Assign the excitation:**
+   - At the feed gap, create a small sheet/line and assign a **Lumped Port** (with an appropriate impedance line and resistance, typically 50 Ω) or a **Lumped RLC/Gap Source**.
+5. **Create the radiation boundary:**
+   - Draw an **air box** (vacuum) around the dipole, at least λ/4 away from the antenna in all directions.
+   - Assign the outer surface of the air box as a **Radiation Boundary**.
+6. **Set up the analysis:**
+   - Add a **Solution Setup** with the solution frequency equal to the design frequency.
+   - Add a **Frequency Sweep** (Fast/Interpolating) over the band of interest.
+7. **Add radiation pattern reports:**
+   - Insert a **Far Field Setup** (Infinite Sphere) to compute the 3-D radiation pattern.
+8. **Validate and run the simulation** (Validation Check → Analyze All).
+9. **Post-process the results:**
+   - Plot **S11 (return loss)** vs frequency.
+   - Plot **VSWR** vs frequency.
+   - Plot the **2-D polar** and **3-D radiation patterns**.
+   - Note the **gain**, **directivity** and **radiation efficiency** at the resonant frequency.
+
+---
+
+### Graphs
+
+<img width="973" height="1562" alt="image" src="https://github.com/user-attachments/assets/5e151b4a-4c70-4d47-8940-8ecebd68fabc" />
+
+
+## Precautions
+
+1. Ensure the radiation boundary is at least λ/4 away from the antenna structure on all sides to avoid reflection errors.
+2. Mesh the model finely enough (especially near the feed gap) for accurate convergence.
+3. Verify that the port impedance matches the intended feed impedance before analysing S11/VSWR.
+4. Check for geometry validation errors before running the simulation.
+
+## Result
+ 
+Resonant Frequency = 1GHz  
+
+Return loss = -25dB
+
+VSWR = 1.12
+
+Gain = 2.15dbi
+
+## Conclusion
+
+A half-wave dipole antenna was designed and simulated at __1____ GHz using Ansys HFSS.
+<img width="1600" height="913" alt="image" src="https://github.com/user-attachments/assets/6cacb984-bf79-4296-858b-0374ce9481c9" />
